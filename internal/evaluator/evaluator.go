@@ -13,14 +13,14 @@ func Assess(profile domain.AnnealProfile, recipe domain.Recipe) (domain.Assessme
 		current := profile.Points[index]
 		rise := (current.Celsius - previous.Celsius) / float64(current.Minute-previous.Minute)
 		if rise > recipe.MaxRisePerMinute {
-			return domain.Assessment{}, fmt.Errorf("evaluate ramp at minute %d: %w", current.Minute, domain.ErrThermalJump)
+			return domain.Assessment{}, fmt.Errorf("evaluate ramp at minute %d: %v", current.Minute, domain.ErrThermalJump)
 		}
 		if current.Celsius > peak {
 			peak = current.Celsius
 		}
 	}
 	if peak > recipe.MaxTemperature {
-		return domain.Assessment{}, fmt.Errorf("evaluate peak %.1f: %w", peak, domain.ErrExcessivePeak)
+		return domain.Assessment{}, fmt.Errorf("evaluate peak %.1f: %v", peak, domain.ErrExcessivePeak)
 	}
 	last := profile.Points[len(profile.Points)-1]
 	return domain.Assessment{

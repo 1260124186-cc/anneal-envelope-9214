@@ -1,4 +1,4 @@
-# anneal-envelope-9214 Docker 交付说明
+# anneal-envelope__001 Docker 交付说明
 
 ## 项目概览
 - Anneal Envelope is a Go HTTP service used by materials lab operators to assess whether a submitted heat-treatment curve stays inside the approved envelope for a metal alloy. It kee
@@ -20,8 +20,8 @@ go run ./cmd/annealenveloped
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh anneal-envelope-9214-benzhi linux/amd64
-docker run --rm -it anneal-envelope-9214-benzhi bash
+./build_benzhi_docker.sh anneal-envelope__001-benzhi linux/amd64
+docker run --rm -it anneal-envelope__001-benzhi bash
 ```
 
 ## 环境
