@@ -13,12 +13,12 @@ func Normalize(input domain.AnnealProfile) (domain.AnnealProfile, error) {
 	profile.Alloy = strings.ToLower(strings.TrimSpace(profile.Alloy))
 	profile.Operator = strings.TrimSpace(profile.Operator)
 	if profile.ID == "" || profile.Alloy == "" || profile.Operator == "" || len(profile.Points) < 2 {
-		return domain.AnnealProfile{}, fmt.Errorf("normalize profile: %v", domain.ErrInvalidProfile)
+		return domain.AnnealProfile{}, fmt.Errorf("normalize profile: %w", domain.ErrInvalidProfile)
 	}
 	lastMinute := -1
 	for _, point := range profile.Points {
 		if point.Minute <= lastMinute || point.Minute < 0 || point.Celsius < 0 {
-			return domain.AnnealProfile{}, fmt.Errorf("normalize profile points: %v", domain.ErrInvalidProfile)
+			return domain.AnnealProfile{}, fmt.Errorf("normalize profile points: %w", domain.ErrInvalidProfile)
 		}
 		lastMinute = point.Minute
 	}

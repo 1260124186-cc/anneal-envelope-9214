@@ -26,15 +26,15 @@ func (s *Service) Assess(ctx context.Context, input domain.AnnealProfile) (domai
 	}
 	profile, err := profile.Normalize(input)
 	if err != nil {
-		return domain.Assessment{}, fmt.Errorf("assess anneal profile: %v", err)
+		return domain.Assessment{}, fmt.Errorf("assess anneal profile: %w", err)
 	}
 	recipe, err := s.catalog.Resolve(profile.Alloy)
 	if err != nil {
-		return domain.Assessment{}, fmt.Errorf("assess anneal profile: %v", err)
+		return domain.Assessment{}, fmt.Errorf("assess anneal profile: %w", err)
 	}
 	assessment, err := evaluator.Assess(profile, recipe)
 	if err != nil {
-		return domain.Assessment{}, fmt.Errorf("assess anneal profile: %v", err)
+		return domain.Assessment{}, fmt.Errorf("assess anneal profile: %w", err)
 	}
 	s.ledger.Record(assessment)
 	return assessment, nil

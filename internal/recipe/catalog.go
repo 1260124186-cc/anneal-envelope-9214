@@ -22,7 +22,7 @@ func (c *Catalog) Resolve(alloy string) (domain.Recipe, error) {
 	key := strings.ToLower(strings.TrimSpace(alloy))
 	recipe, ok := c.recipes[key]
 	if !ok {
-		return domain.Recipe{}, fmt.Errorf("resolve recipe %q: %v", alloy, domain.ErrUnknownAlloy)
+		return domain.Recipe{}, fmt.Errorf("resolve recipe %q: %w", alloy, domain.ErrUnknownAlloy)
 	}
 	return recipe, nil
 }
